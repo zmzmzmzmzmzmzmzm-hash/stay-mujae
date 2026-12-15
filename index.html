@@ -131,6 +131,10 @@
   .gallery img{height:auto;transition:transform .8s ease}
   .gallery button:hover img{transform:scale(1.03)}
   .gallery button:focus-visible{outline:2px solid var(--wood);outline-offset:3px}
+  .gallery:not(.open) .more{display:none}
+  .gal-more{text-align:center;margin-top:40px}
+  .gal-more .btn{color:#e9e4da;border-color:#6b665e}
+  .gal-more .btn:hover{background:#e9e4da;color:var(--night)}
 
   /* Travel */
   .travel-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
@@ -403,23 +407,37 @@
       <button><img src="images/onsen-night.jpg" alt="밤의 야외 자쿠지" loading="lazy"></button>
       <button><img src="images/chair-art.jpg" alt="벽의 작품과 원목 의자" loading="lazy"></button>
       <button><img src="images/yard-wide.jpg" alt="넓은 자갈 정원 마당" loading="lazy"></button>
-      <button><img src="images/jacuzzi-day.jpg" alt="낮의 야외 자쿠지" loading="lazy"></button>
+      <button><img src="images/jacuzzi-steam.jpg" alt="김이 오르는 밤의 야외 자쿠지" loading="lazy"></button>
       <button><img src="images/dining-hall.jpg" alt="거실과 다이닝" loading="lazy"></button>
       <button><img src="images/window-trees.jpg" alt="창 너머 나무" loading="lazy"></button>
+      <button><img src="images/kitchen.jpg" alt="회색 타일과 원목 수납장의 주방" loading="lazy"></button>
       <button><img src="images/ikebana.jpg" alt="계절 풀꽃" loading="lazy"></button>
       <button><img src="images/yard-terrace.jpg" alt="테라스와 정원" loading="lazy"></button>
+      <button><img src="images/jacuzzi-day.jpg" alt="낮의 야외 자쿠지" loading="lazy"></button>
+      <button><img src="images/art-wall.jpg" alt="벽에 걸린 작은 작품들" loading="lazy"></button>
       <button><img src="images/shower.jpg" alt="샤워실" loading="lazy"></button>
       <button><img src="images/living.jpg" alt="저녁의 거실" loading="lazy"></button>
-      <button><img src="images/tree-shadow.jpg" alt="담장에 드리운 나무 그림자" loading="lazy"></button>
-      <button><img src="images/jacuzzi-table.jpg" alt="자쿠지 옆 원목 선반과 와인" loading="lazy"></button>
-      <button><img src="images/bikes.jpg" alt="정원의 자전거" loading="lazy"></button>
-      <button><img src="images/ceiling.jpg" alt="높은 천장과 고창" loading="lazy"></button>
-      <button><img src="images/exterior-day.jpg" alt="낮의 외관과 디딤돌" loading="lazy"></button>
-      <button><img src="images/trees-wall.jpg" alt="회색 벽 앞 나무" loading="lazy"></button>
-      <button><img src="images/table-detail.jpg" alt="테이블 위 꽃병" loading="lazy"></button>
-      <button><img src="images/bathtub.jpg" alt="창가의 욕조" loading="lazy"></button>
-      <button><img src="images/bikes-wall.jpg" alt="담장 앞 자전거" loading="lazy"></button>
+      <button><img src="images/yard-path.jpg" alt="디딤돌이 놓인 정원 마당" loading="lazy"></button>
+      <button class="more"><img src="images/tree-shadow.jpg" alt="담장에 드리운 나무 그림자" loading="lazy"></button>
+      <button class="more"><img src="images/bedroom-garden.jpg" alt="침실 창 너머 정원의 나무" loading="lazy"></button>
+      <button class="more"><img src="images/jacuzzi-table.jpg" alt="자쿠지 옆 원목 선반과 와인" loading="lazy"></button>
+      <button class="more"><img src="images/dining.jpg" alt="높은 천장 아래 원목 다이닝 테이블" loading="lazy"></button>
+      <button class="more"><img src="images/bikes.jpg" alt="정원의 자전거" loading="lazy"></button>
+      <button class="more"><img src="images/floor-light.jpg" alt="창가 바닥에 드는 햇살" loading="lazy"></button>
+      <button class="more"><img src="images/ceiling.jpg" alt="높은 천장과 고창" loading="lazy"></button>
+      <button class="more"><img src="images/sign.jpg" alt="결이 새겨진 벽의 STAY MUJAE 사인" loading="lazy"></button>
+      <button class="more"><img src="images/kitchen-wide.jpg" alt="주방 전경" loading="lazy"></button>
+      <button class="more"><img src="images/exterior-day.jpg" alt="낮의 외관과 디딤돌" loading="lazy"></button>
+      <button class="more"><img src="images/trees-wall.jpg" alt="회색 벽 앞 나무" loading="lazy"></button>
+      <button class="more"><img src="images/tray.jpg" alt="웰컴 트레이" loading="lazy"></button>
+      <button class="more"><img src="images/winter-view.jpg" alt="침대 너머 창으로 보이는 억새 정원" loading="lazy"></button>
+      <button class="more"><img src="images/table-detail.jpg" alt="테이블 위 꽃병" loading="lazy"></button>
+      <button class="more"><img src="images/bath-sink.jpg" alt="세면대" loading="lazy"></button>
+      <button class="more"><img src="images/bathtub.jpg" alt="창가의 욕조" loading="lazy"></button>
+      <button class="more"><img src="images/kitchen-sink.jpg" alt="싱크대" loading="lazy"></button>
+      <button class="more"><img src="images/bikes-wall.jpg" alt="담장 앞 자전거" loading="lazy"></button>
     </div>
+    <div class="gal-more"><button class="btn" id="galMore" aria-expanded="false">사진 더 보기</button></div>
   </div>
 </section>
 
@@ -655,6 +673,16 @@
     btn.querySelector('.cnt').textContent = items.length + '장';
     btn.onclick = () => openLb(items, 0, set.name);
   });
+  // 갤러리 더 보기
+  const gal = document.getElementById('gal'), galMore = document.getElementById('galMore');
+  const moreCount = gal.querySelectorAll('.more').length;
+  galMore.textContent = `사진 더 보기 (+${moreCount})`;
+  galMore.onclick = () => {
+    const open = gal.classList.toggle('open');
+    galMore.setAttribute('aria-expanded', open);
+    galMore.textContent = open ? '접기' : `사진 더 보기 (+${moreCount})`;
+    if (!open) document.getElementById('gallery').scrollIntoView();
+  };
   const close = () => lb.classList.remove('open');
   lb.querySelector('.x').onclick = close;
   lb.querySelector('.prev').onclick = e => { e.stopPropagation(); show(idx - 1); };
