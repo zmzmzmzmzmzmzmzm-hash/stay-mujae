@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>스테이 무재 · STAY MUJAE</title>
+<meta name="description" content="오직 하루 한 팀만을 위한 울산 프라이빗 독채 스테이. 70평대 정원 마당과 초대형 야외 자쿠지.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;600&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f4f1ec;
+    --bg-alt:#ebe6de;
+    --ink:#2b2925;
+    --muted:#7a746b;
+    --line:#d6cfc4;
+    --wood:#a07a50;
+    --night:#1c1d1b;
+    --serif:'Noto Serif KR', serif;
+    --sans:'Noto Sans KR', sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:72px}
+  body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-weight:300;line-height:1.85;letter-spacing:-0.01em;-webkit-font-smoothing:antialiased}
+  img{display:block;width:100%;height:100%;object-fit:cover}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+  .eyebrow{font-size:12px;letter-spacing:.32em;color:var(--muted);text-transform:uppercase}
+  h2{font-family:var(--serif);font-weight:400;font-size:clamp(26px,3.4vw,38px);line-height:1.45;margin:14px 0 24px}
+  h3{font-family:var(--serif);font-weight:400}
+  p{color:#4b4740}
+  section{padding:140px 0}
+  .sec-head{margin-bottom:64px}
+  .sec-head.center{text-align:center;max-width:640px;margin-left:auto;margin-right:auto}
+  /* 추후 입력이 필요한 자리 */
+  .todo{color:#b07a4a;border-bottom:1px dashed #c9a27c}
+
+  /* Header */
+  header{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .4s,color .4s;color:#fff}
+  header.solid{background:rgba(244,241,236,.95);backdrop-filter:blur(8px);color:var(--ink);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:72px;gap:24px}
+  .logo{font-family:var(--serif);font-size:19px;letter-spacing:.18em;white-space:nowrap}
+  .logo small{display:block;font-family:var(--sans);font-size:9px;letter-spacing:.42em;opacity:.7;margin-top:-4px}
+  .nav ul{display:flex;gap:28px;list-style:none;font-size:12px;letter-spacing:.16em}
+  .nav ul a{opacity:.75;transition:opacity .2s;padding:6px 0;border-bottom:1px solid transparent}
+  .nav ul a:hover,.nav ul a.on{opacity:1;border-bottom-color:currentColor}
+  .nav-cta{display:flex;gap:10px;align-items:center;font-size:12px;letter-spacing:.12em}
+  .nav-cta a{padding:9px 16px;border:1px solid currentColor;white-space:nowrap}
+  .nav-cta a.book{background:currentColor}
+  .nav-cta a.book span{color:var(--night)}
+  header.solid .nav-cta a.book span{color:var(--bg)}
+  .menu-btn{display:none;background:none;border:0;color:inherit;font-size:12px;letter-spacing:.2em;cursor:pointer}
+
+  /* Hero */
+  .hero{position:relative;height:100svh;min-height:560px;overflow:hidden;color:#fff;background:var(--night);padding:0}
+  .hero img{position:absolute;inset:0;object-position:50% 62%;transform:scale(1.06);animation:slow 14s ease-out forwards}
+  @keyframes slow{to{transform:scale(1)}}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.4) 0%,rgba(0,0,0,.05) 40%,rgba(0,0,0,.6) 100%)}
+  .hero-text{position:absolute;z-index:2;left:0;right:0;bottom:13vh}
+  .hero h1{font-family:var(--serif);font-weight:300;font-size:clamp(34px,6vw,66px);line-height:1.3}
+  .hero p{color:rgba(255,255,255,.85);margin-top:18px;font-size:15px;letter-spacing:.06em}
+  .scroll{position:absolute;z-index:2;left:50%;bottom:28px;transform:translateX(-50%);font-size:10px;letter-spacing:.4em;opacity:.7}
+
+  /* Prologue */
+  .prologue{display:grid;grid-template-columns:1fr 1fr;gap:90px;align-items:center}
+  .prologue .photo{aspect-ratio:4/5;overflow:hidden}
+  .prologue p+p{margin-top:16px}
+  .facts{display:grid;grid-template-columns:repeat(3,1fr);margin-top:44px;border-top:1px solid var(--line)}
+  .facts div{padding:20px 0 0}
+  .facts b{display:block;font-family:var(--serif);font-weight:400;font-size:24px;color:var(--ink)}
+  .facts span{font-size:12px;color:var(--muted);letter-spacing:.06em}
+
+  /* Band */
+  .band{position:relative;height:72vh;min-height:420px;overflow:hidden;color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;padding:0}
+  .band img{position:absolute;inset:0;object-position:center 40%}
+  .band::after{content:"";position:absolute;inset:0;background:rgba(20,20,18,.42)}
+  .band blockquote{position:relative;z-index:2;font-family:var(--serif);font-weight:300;font-size:clamp(22px,3vw,32px);line-height:1.7;padding:0 24px}
+  .band cite{display:block;margin-top:18px;font-family:var(--sans);font-style:normal;font-size:12px;letter-spacing:.32em;opacity:.8}
+
+  /* Stay */
+  .stay{background:var(--bg-alt)}
+  .stay-top{display:grid;grid-template-columns:1.2fr 1fr;gap:80px;align-items:start}
+  .stay-top .photo{aspect-ratio:4/5;overflow:hidden}
+  .room-name{font-family:var(--serif);font-size:19px;margin-bottom:6px;color:var(--ink)}
+  .hero-text{text-shadow:0 1px 18px rgba(0,0,0,.35)}
+  .price{font-family:var(--serif);font-size:20px;color:var(--wood);margin:6px 0 4px}
+  .price small{font-family:var(--sans);font-size:12px;color:var(--muted);margin-left:6px}
+  .spec{display:grid;grid-template-columns:96px 1fr;margin-top:30px;border-top:1px solid var(--line);font-size:14px}
+  .spec dt,.spec dd{padding:13px 0;border-bottom:1px solid var(--line)}
+  .spec dt{color:var(--muted);letter-spacing:.06em}
+  .spec dd small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+  .stay-pics{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:80px 0}
+  .stay-pics figure{aspect-ratio:3/4;overflow:hidden}
+  .stay-pics figcaption{font-size:12px;color:var(--muted);margin-top:10px;letter-spacing:.08em}
+  .stay-pics figure{aspect-ratio:auto}
+  .stay-pics .ph{aspect-ratio:3/4;overflow:hidden}
+  .amen{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+  .amen>div{background:var(--bg-alt);padding:34px 30px}
+  .amen h4{font-family:var(--serif);font-weight:400;font-size:17px;margin-bottom:14px}
+  .amen ul{list-style:none;font-size:14px;color:#5a554c}
+  .amen li{padding:3px 0}
+  .amen li::before{content:"—  ";color:var(--wood)}
+
+  /* Special */
+  .sp-feature{display:grid;grid-template-columns:1.25fr 1fr;gap:80px;align-items:center;margin-bottom:110px}
+  .sp-feature.rev{grid-template-columns:1fr 1.25fr}
+  .sp-feature.rev .media{order:2}
+  .sp-feature .media{aspect-ratio:4/5;overflow:hidden}
+  .num{font-family:var(--serif);color:var(--wood);font-size:14px;letter-spacing:.2em}
+  .sp-feature h3{font-size:28px;margin:10px 0 6px}
+  .en{font-size:12px;letter-spacing:.3em;color:var(--muted);margin-bottom:24px}
+  .sp-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .sp-card{border:1px solid var(--line);padding:34px 26px 30px;min-height:220px;display:flex;flex-direction:column}
+  .sp-card h3{font-size:19px;margin:12px 0 4px}
+  .sp-card .en{margin-bottom:14px;font-size:10px}
+  .sp-card p{font-size:14px;margin-top:auto}
+
+  /* Night gallery */
+  .night{background:var(--night);color:#e9e4da}
+  .night p{color:#b8b1a5}
+  .night .eyebrow{color:#8c867b}
+  .gallery{columns:3 280px;column-gap:14px}
+  .gallery button{all:unset;cursor:zoom-in;display:block;margin-bottom:14px;overflow:hidden;break-inside:avoid}
+  .gallery img{height:auto;transition:transform .8s ease}
+  .gallery button:hover img{transform:scale(1.03)}
+  .gallery button:focus-visible{outline:2px solid var(--wood);outline-offset:3px}
+
+  /* Travel */
+  .travel-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .travel-grid article{background:var(--bg-alt);padding:40px 32px}
+  .travel-grid h3{font-size:20px;margin:12px 0 10px}
+  .travel-grid p{font-size:14px}
+
+  /* Location */
+  .location{background:var(--bg-alt)}
+  .loc{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+  .loc .photo{aspect-ratio:1/1;overflow:hidden}
+  .loc dl{display:grid;grid-template-columns:90px 1fr;font-size:15px;border-top:1px solid var(--line)}
+  .loc dt,.loc dd{padding:16px 0;border-bottom:1px solid var(--line)}
+  .loc dt{color:var(--muted);font-size:13px;letter-spacing:.1em}
+  .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+  .btn{display:inline-block;padding:14px 30px;border:1px solid var(--ink);font-size:13px;letter-spacing:.2em;background:none;color:var(--ink);font-family:inherit;cursor:pointer;transition:background .3s,color .3s}
+  .btn:hover,.btn.fill{background:var(--ink);color:var(--bg)}
+  .btn.fill:hover{background:transparent;color:var(--ink)}
+
+  /* Reservation */
+  .rsv-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line)}
+  .rsv-grid>div{background:var(--bg);padding:44px 40px}
+  .rsv-grid h3{font-size:19px;margin-bottom:18px}
+  .rsv-grid ul{list-style:none;font-size:14px;color:#5a554c}
+  .rsv-grid li{padding:6px 0;border-bottom:1px dashed var(--line)}
+  .rsv-grid li:last-child{border-bottom:0}
+  .rsv-cta{text-align:center;margin-top:80px}
+  .rsv-cta p{font-family:var(--serif);font-size:20px;margin-bottom:6px;color:var(--ink)}
+
+  footer{padding:60px 0 50px;background:var(--night);color:#a8a196;font-size:12px;letter-spacing:.04em;line-height:2}
+  footer .wrap{display:grid;grid-template-columns:1fr auto;gap:30px}
+  footer .logo{color:#e9e4da;margin-bottom:16px}
+  footer a{border-bottom:1px solid #555}
+  .sns{display:flex;gap:18px;align-items:flex-start}
+
+  /* 모바일 하단 고정 바 */
+  .mbar{display:none}
+
+  /* Lightbox */
+  .lb{position:fixed;inset:0;z-index:100;background:rgba(15,15,14,.94);display:none;align-items:center;justify-content:center;padding:40px}
+  .lb.open{display:flex}
+  .lb img{width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain}
+  .lb button{position:absolute;background:none;border:0;color:#fff;font-size:28px;cursor:pointer;padding:16px;opacity:.75}
+  .lb button:hover{opacity:1}
+  .lb .x{top:10px;right:14px}
+  .lb .prev{left:6px;top:50%;transform:translateY(-50%)}
+  .lb .next{right:6px;top:50%;transform:translateY(-50%)}
+
+  .rv{opacity:0;transform:translateY(28px);transition:opacity 1.1s ease,transform 1.1s ease}
+  .rv.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.hero img{animation:none;transform:none}html{scroll-behavior:auto}}
+
+  @media (max-width:1080px){
+    .nav ul{gap:18px}
+    .nav-cta a.tel{display:none}
+  }
+  @media (max-width:900px){
+    section{padding:96px 0}
+    .wrap{padding:0 20px}
+    .nav ul{display:none;position:absolute;top:72px;left:0;right:0;flex-direction:column;gap:0;background:var(--bg);color:var(--ink);border-bottom:1px solid var(--line);font-size:13px}
+    .nav ul.show{display:flex}
+    .nav ul li a{display:block;padding:16px 20px;border-top:1px solid var(--line);opacity:1}
+    .nav-cta{display:none}
+    .menu-btn{display:block}
+    .prologue,.stay-top,.sp-feature,.sp-feature.rev,.loc{grid-template-columns:1fr;gap:40px}
+    .sp-feature.rev .media{order:0}
+    .sp-feature{margin-bottom:80px}
+    .stay-pics{grid-template-columns:1fr 1fr;margin:60px 0}
+    .amen,.rsv-grid,.travel-grid{grid-template-columns:1fr}
+    .sp-grid{grid-template-columns:1fr 1fr}
+    .rsv-grid>div{padding:34px 26px}
+    footer .wrap{grid-template-columns:1fr}
+    footer{padding-bottom:110px}
+    .mbar{display:grid;grid-template-columns:1fr 1.4fr;position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--bg);border-top:1px solid var(--line)}
+    .mbar a{text-align:center;padding:16px 0;font-size:13px;letter-spacing:.16em}
+    .mbar a.book{background:var(--ink);color:var(--bg)}
+  }
+  @media (max-width:520px){
+    .sp-grid{grid-template-columns:1fr}
+    .sp-card{min-height:0}
+    .facts b{font-size:20px}
+  }
+</style>
+</head>
+<body>
+
+<header id="hdr">
+  <div class="wrap nav">
+    <a href="#top" class="logo">무재<small>STAY MUJAE</small></a>
+    <ul id="menu">
+      <li><a href="#prologue">PROLOGUE</a></li>
+      <li><a href="#stay">STAY</a></li>
+      <li><a href="#special">SPECIAL</a></li>
+      <li><a href="#gallery">GALLERY</a></li>
+      <li><a href="#travel">TRAVEL</a></li>
+      <li><a href="#location">LOCATION</a></li>
+      <li><a href="#reservation">RESERVATION</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a class="tel" href="tel:050713710273">0507-1371-0273</a>
+      <a class="book js-book" href="#" target="_blank" rel="noopener"><span>예약하기</span></a>
+    </div>
+    <button class="menu-btn" id="menuBtn" aria-label="메뉴 열기" aria-expanded="false">MENU</button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <img src="images/onsen-night.jpg" alt="밤의 야외 자쿠지와 조명이 비추는 나무들">
+  <div class="hero-text wrap">
+    <p class="eyebrow" style="color:rgba(255,255,255,.75)">Private Stay · Ulsan</p>
+    <h1>오직 하루 한 팀만을 위한<br>프라이빗 독채</h1>
+    <p>70평대 정원 마당과 초대형 야외 자쿠지, 스테이 무재</p>
+  </div>
+  <span class="scroll">SCROLL</span>
+</section>
+
+<!-- PROLOGUE -->
+<section id="prologue">
+  <div class="wrap prologue">
+    <div class="photo rv"><img src="images/exterior-day.jpg" alt="결이 새겨진 회색 벽과 디딤돌이 놓인 자갈 정원" loading="lazy"></div>
+    <div class="rv">
+      <p class="eyebrow">Prologue</p>
+      <h2>바다, 숲, 나무와 함께하는<br>온전한 휴식</h2>
+      <p>스테이 무재는 하루에 단 한 팀만 머무는 독채입니다. 나뭇결이 새겨진 회색 벽과 자갈 정원, 디딤돌을 따라 놓인 낮은 조명. 꾸밈을 덜어내고 빛과 재료, 계절이 공간을 채우도록 지었습니다.</p>
+      <p>일상에 지친 당신에게, 온전한 휴식과 따뜻함을 선사합니다.</p>
+      <div class="facts">
+        <div><b>1팀</b><span>하루 한 팀 단독 사용</span></div>
+        <div><b>70평대</b><span>정원 마당</span></div>
+        <div><b>15평</b><span>독채 숙소</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="band">
+  <img src="images/winter-view.jpg" alt="침대 너머 창으로 보이는 억새 정원" loading="lazy">
+  <blockquote class="rv">창 너머로 바람이 지나가는 것을<br>한참 바라보아도 괜찮은 곳
+    <cite>STAY MUJAE</cite>
+  </blockquote>
+</div>
+
+<!-- STAY -->
+<section class="stay" id="stay">
+  <div class="wrap">
+    <div class="stay-top">
+      <div class="photo rv"><img src="images/living.jpg" alt="원목 가구와 펜던트 조명이 있는 거실과 다이닝" loading="lazy"></div>
+      <div class="rv">
+        <p class="eyebrow">Stay</p>
+        <h2>무재 독채</h2>
+        <p class="room-name">정원 마당 단독 사용 · 초대형 야외 자쿠지</p>
+        <p class="price">240,000원 ~ 370,000원 <small>1박 · 날짜별 요금은 네이버 예약에서 확인</small></p>
+        <dl class="spec">
+          <dt>유형</dt><dd>독채 (하루 한 팀)</dd>
+          <dt>면적</dt><dd>정원 마당 70평대 · 숙소 15평</dd>
+          <dt>공간</dt><dd>침실 · 주방 · 욕실 2 · 거실 2</dd>
+          <dt>인원</dt><dd>기준 2인 / 최대 4인<small>3인 이상 예약 시 토퍼 추가 제공</small></dd>
+          <dt>입실</dt><dd>16:00<small>당일 숙소 컨디션에 따라 1시간 얼리체크인 가능</small></dd>
+          <dt>퇴실</dt><dd>12:00</dd>
+          <dt>주차</dt><dd>무료<small>숙소 바로 앞 공영주차장</small></dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="stay-pics">
+      <figure class="rv"><div class="ph"><img src="images/bedroom-window.jpg" alt="정원에서 바라본 침실 창" loading="lazy"></div><figcaption>침실</figcaption></figure>
+      <figure class="rv"><div class="ph"><img src="images/bathtub.jpg" alt="창가의 욕조와 꽃병" loading="lazy"></div><figcaption>욕실</figcaption></figure>
+      <figure class="rv"><div class="ph"><img src="images/ikebana.jpg" alt="원목 선반 위 계절 풀꽃" loading="lazy"></div><figcaption>거실</figcaption></figure>
+      <figure class="rv"><div class="ph"><img src="images/winter-view.jpg" alt="침실 창 밖 정원" loading="lazy"></div><figcaption>창 밖 정원</figcaption></figure>
+    </div>
+
+    <div class="amen rv">
+      <div>
+        <h4>주방 · 생활</h4>
+        <ul>
+          <li>냉장고 · 전자레인지</li>
+          <li>발뮤다 커피포트</li>
+          <li>와인 오프너 · 각종 식기류</li>
+          <li>미니 건조기</li>
+        </ul>
+      </div>
+      <div>
+        <h4>휴식 · 즐길 거리</h4>
+        <ul>
+          <li>마샬 블루투스 스피커</li>
+          <li>빔프로젝터</li>
+          <li>실내 불멍 키트</li>
+          <li>보드게임</li>
+        </ul>
+      </div>
+      <div>
+        <h4>욕실</h4>
+        <ul>
+          <li>샴푸 · 린스 · 바디워시</li>
+          <li>치약 · 칫솔</li>
+          <li>다이슨 헤어드라이기</li>
+          <li>수건 · 샤워타월</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SPECIAL -->
+<section id="special">
+  <div class="wrap">
+    <div class="sec-head center rv">
+      <p class="eyebrow">Special</p>
+      <h2>무재에서만 누리는 것들</h2>
+    </div>
+
+    <article class="sp-feature">
+      <div class="media rv"><img src="images/onsen-night.jpg" alt="야외 자쿠지" loading="lazy"></div>
+      <div class="rv">
+        <p class="num">01</p>
+        <h3>초대형 야외 자쿠지</h3>
+        <p class="en">OUTDOOR JACUZZI</p>
+        <p>나무와 하늘 아래 마련된 프라이빗 야외 자쿠지. 따뜻한 물에 몸을 담그고 원목 선반 위 와인 한 잔과 함께 밤 공기를 느껴보세요.</p>
+      </div>
+    </article>
+
+    <article class="sp-feature rev">
+      <div class="media rv"><img src="images/courtyard-night.jpg" alt="밤의 정원과 디딤돌" loading="lazy"></div>
+      <div class="rv">
+        <p class="num">02</p>
+        <h3>70평대 정원 마당</h3>
+        <p class="en">PRIVATE GARDEN</p>
+        <p>자갈과 디딤돌, 들풀이 어우러진 넓은 마당을 온전히 한 팀이 사용합니다. 해가 지면 낮은 조명이 하나씩 켜지며 또 다른 얼굴의 무재가 드러납니다.</p>
+      </div>
+    </article>
+
+    <div class="sp-grid">
+      <div class="sp-card rv">
+        <p class="num">03</p><h3>무료 바비큐</h3><p class="en">BBQ</p>
+        <p>버너와 그리들을 무료로 제공합니다.</p>
+      </div>
+      <div class="sp-card rv">
+        <p class="num">04</p><h3>실내 불멍</h3><p class="en">FIRE MOOD</p>
+        <p>실내 불멍 키트로 조용한 밤을 보내세요.</p>
+      </div>
+      <div class="sp-card rv">
+        <p class="num">05</p><h3>영화와 음악</h3><p class="en">CINEMA &amp; MUSIC</p>
+        <p>빔프로젝터와 마샬 스피커가 준비되어 있습니다.</p>
+      </div>
+      <div class="sp-card rv">
+        <p class="num">06</p><h3>바다 가까이</h3><p class="en">BY THE SEA</p>
+        <p>울산 북구 당사동, 바닷가 마을에 자리합니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="night" id="gallery">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow">Gallery</p>
+      <h2>무재의 시간들</h2>
+      <p>사진을 누르면 크게 볼 수 있습니다.</p>
+    </div>
+    <div class="gallery" id="gal">
+      <button><img src="images/exterior-day.jpg" alt="낮의 외관과 디딤돌" loading="lazy"></button>
+      <button><img src="images/ikebana.jpg" alt="계절 풀꽃" loading="lazy"></button>
+      <button><img src="images/courtyard-night.jpg" alt="밤의 정원" loading="lazy"></button>
+      <button><img src="images/bathtub.jpg" alt="욕조" loading="lazy"></button>
+      <button><img src="images/living.jpg" alt="거실" loading="lazy"></button>
+      <button><img src="images/garden-bike.jpg" alt="정원과 자전거" loading="lazy"></button>
+      <button><img src="images/winter-view.jpg" alt="침실 창 밖 억새" loading="lazy"></button>
+      <button><img src="images/onsen-night.jpg" alt="야외 자쿠지" loading="lazy"></button>
+      <button><img src="images/bedroom-window.jpg" alt="침실 창" loading="lazy"></button>
+    </div>
+  </div>
+</section>
+
+<!-- TRAVEL : 추천 장소는 추후 추가 -->
+<section id="travel">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow">Travel</p>
+      <h2>주변 여행지</h2>
+      <p>숙소 가까이, 바다를 따라 걸어볼 만한 곳들입니다.</p>
+    </div>
+    <div class="travel-grid">
+      <article class="rv">
+        <p class="num">01</p>
+        <h3>현대차 오션캠프</h3>
+        <p>숙소 인근의 바닷가 캠핑장입니다. <span class="todo">소개 문구 추후 입력</span></p>
+      </article>
+      <article class="rv">
+        <p class="num">02</p>
+        <h3>해양낚시공원</h3>
+        <p>바다 위를 걸으며 풍경을 즐길 수 있는 곳입니다. <span class="todo">소개 문구 추후 입력</span></p>
+      </article>
+      <article class="rv">
+        <p class="num">03</p>
+        <h3>당사 자연산 직판장</h3>
+        <p>숙소 바로 앞, 신선한 해산물을 만날 수 있는 곳입니다. <span class="todo">소개 문구 추후 입력</span></p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- LOCATION -->
+<section class="location" id="location">
+  <div class="wrap loc">
+    <div class="rv">
+      <p class="eyebrow">Location</p>
+      <h2>오시는 길</h2>
+      <dl>
+        <dt>주소</dt><dd>울산 북구 용바위1길 24-4</dd>
+        <dt>찾는 법</dt><dd>당사동 388번지. 현대차 오션캠프 · 해양낚시공원 근처, 당사 자연산 직판장 바로 뒤 골목에 있습니다.</dd>
+        <dt>주차</dt><dd>무료 · 숙소 바로 앞 도로와 공영주차장</dd>
+        <dt>문의</dt><dd><a href="tel:050713710273">0507-1371-0273</a></dd>
+      </dl>
+      <div class="btns">
+        <a class="btn fill" href="https://naver.me/FQVXrdhR" target="_blank" rel="noopener">네이버 지도</a>
+        <a class="btn" href="https://map.kakao.com/link/search/울산 북구 용바위1길 24-4" target="_blank" rel="noopener">카카오맵</a>
+        <button class="btn" id="copyAddr">주소 복사</button>
+      </div>
+    </div>
+    <div class="photo rv"><img src="images/garden-bike.jpg" alt="정원 담장 앞 자전거" loading="lazy"></div>
+  </div>
+</section>
+
+<!-- RESERVATION -->
+<section id="reservation">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow">Reservation</p>
+      <h2>예약 안내</h2>
+    </div>
+    <div class="rsv-grid rv">
+      <div>
+        <h3>예약 방법</h3>
+        <ul>
+          <li>네이버 예약에서 실시간으로 예약할 수 있습니다.</li>
+          <li>연박 시 할인이 적용됩니다.</li>
+          <li>문의 0507-1371-0273</li>
+          <li>당일 예약은 입실까지 예약 시점으로부터 2~3시간이 걸릴 수 있습니다. 입실 후 인원 추가와 자쿠지 등 옵션 추가는 불가합니다.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>이용 규칙</h3>
+        <ul>
+          <li>예약 인원 외 방문객은 출입할 수 없습니다.</li>
+          <li>반려동물 동반은 불가합니다.</li>
+          <li>미성년자 단독 숙박은 불가합니다.</li>
+          <li>개인 취사도구는 사용할 수 없습니다.</li>
+          <li>남녀 혼성 4인 숙박은 불가합니다.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>입실 · 퇴실</h3>
+        <ul>
+          <li>입실 16:00 · 퇴실 12:00</li>
+          <li>당일 숙소 컨디션에 따라 1시간 얼리체크인이 가능합니다.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>환불 규정</h3>
+        <ul>
+          <!-- 네이버 예약의 환불 규정을 옮겨 적어 주세요 -->
+          <li><span class="todo">환불 규정 추후 입력</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="rsv-cta rv">
+      <p>조용한 하루를 준비해 두겠습니다</p>
+      <div class="btns" style="justify-content:center">
+        <a class="btn fill js-book" href="#" target="_blank" rel="noopener">네이버로 예약하기</a>
+        <a class="btn" href="tel:050713710273">전화 문의</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <div class="logo">무재<small>STAY MUJAE</small></div>
+      <p style="color:inherit">스테이 무재 · 울산 북구 용바위1길 24-4 · Tel 0507-1371-0273</p>
+      <!-- 사업자 정보 추후 입력 -->
+      <p style="color:inherit">대표 <span class="todo">추후 입력</span> · 사업자등록번호 <span class="todo">추후 입력</span></p>
+      <p style="color:inherit;margin-top:14px">© 2026 Stay Mujae. All rights reserved.</p>
+    </div>
+    <div class="sns">
+      <a href="https://www.instagram.com/staymujae" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://blog.naver.com/mujaeofficial" target="_blank" rel="noopener">Blog</a>
+      <a href="#top">TOP ↑</a>
+    </div>
+  </div>
+</footer>
+
+<nav class="mbar" aria-label="빠른 예약">
+  <a href="tel:050713710273">전화</a>
+  <a class="book js-book" href="#" target="_blank" rel="noopener">예약하기</a>
+</nav>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="사진 크게 보기">
+  <button class="x" aria-label="닫기">✕</button>
+  <button class="prev" aria-label="이전">‹</button>
+  <img alt="">
+  <button class="next" aria-label="다음">›</button>
+</div>
+
+<script>
+  // 예약 링크는 여기 한 곳에서만 바꾸면 됩니다
+  const BOOKING_URL = 'https://m.place.naver.com/accommodation/1194015779/room';
+  document.querySelectorAll('.js-book').forEach(a => a.href = BOOKING_URL);
+
+  // 헤더 배경
+  const hdr = document.getElementById('hdr');
+  const onScroll = () => hdr.classList.toggle('solid', scrollY > innerHeight * 0.7);
+  addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+  // 모바일 메뉴
+  const menu = document.getElementById('menu');
+  const menuBtn = document.getElementById('menuBtn');
+  menuBtn.onclick = () => {
+    const open = menu.classList.toggle('show');
+    menuBtn.setAttribute('aria-expanded', open);
+    if (open) hdr.classList.add('solid'); else onScroll();
+  };
+  menu.querySelectorAll('a').forEach(a => a.onclick = () => { menu.classList.remove('show'); menuBtn.setAttribute('aria-expanded', false); });
+
+  // 현재 섹션 메뉴 표시
+  const links = [...menu.querySelectorAll('a')];
+  const spy = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) links.forEach(l => l.classList.toggle('on', l.getAttribute('href') === '#' + e.target.id));
+  }), {rootMargin: '-45% 0px -50% 0px'});
+  links.forEach(l => { const s = document.querySelector(l.getAttribute('href')); if (s) spy.observe(s); });
+
+  // 스크롤 등장 효과
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), {threshold: 0.12});
+  document.querySelectorAll('.rv').forEach(el => io.observe(el));
+
+  // 주소 복사
+  document.getElementById('copyAddr').onclick = async (e) => {
+    try { await navigator.clipboard.writeText('울산 북구 용바위1길 24-4'); e.target.textContent = '복사됨'; }
+    catch { e.target.textContent = '울산 북구 용바위1길 24-4'; }
+    setTimeout(() => e.target.textContent = '주소 복사', 2000);
+  };
+
+  // 라이트박스
+  const imgs = [...document.querySelectorAll('#gal img')];
+  const lb = document.getElementById('lb'), lbImg = lb.querySelector('img');
+  let idx = 0;
+  const show = i => { idx = (i + imgs.length) % imgs.length; lbImg.src = imgs[idx].src; lbImg.alt = imgs[idx].alt; };
+  imgs.forEach((im, i) => im.parentElement.onclick = () => { show(i); lb.classList.add('open'); });
+  const close = () => lb.classList.remove('open');
+  lb.querySelector('.x').onclick = close;
+  lb.querySelector('.prev').onclick = e => { e.stopPropagation(); show(idx - 1); };
+  lb.querySelector('.next').onclick = e => { e.stopPropagation(); show(idx + 1); };
+  lb.onclick = e => { if (e.target === lb) close(); };
+  addEventListener('keydown', e => {
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'ArrowLeft') show(idx - 1);
+    if (e.key === 'ArrowRight') show(idx + 1);
+  });
+</script>
+</body>
+</html>
